@@ -1,1 +1,3 @@
 Welcome to the chrono wiki!
+
+This wiki is currently under construction...
