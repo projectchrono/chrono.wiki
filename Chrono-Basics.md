@@ -78,8 +78,14 @@ The `ChSystemNSC` object that we created is a `ChSystem` object which manages a 
 
 When the `DoStepDynamics` function is called, a series of events is put in motion to simulate the motion of the object.  Let's look at a single timestep iteration to see what happens: 
 
-```mermaidThis would bea easy for us to simulatee mechanical objects in the assembly
+```mermaid
 
+stateDiagram-v2
+
+initial : Initialize Visual system and Collision system if necessary
+setup : Set up mechanical objects in the assembly
+timestep : Perform a timestep and compute a new system state
+scatter : Compute the new positions of the mechanical objects in the assembly
 
 [*]  --> initial
 initial --> setup
@@ -93,4 +99,4 @@ When `DoStepDynamics` is called, it first runs an initialization function to che
 ### Challenges
 Here are some things to try in order to test your understanding:
 - What would happen if we changed `frame_time_interval`?  Would this affect our simulation?
-- What would happen if we changed the mass of `the_body`?  Does this make sense with our understanding of Physics?
+- What would happen if we changed the mass of `the_body`?  Does this make sense wit our understanding of Physics?
