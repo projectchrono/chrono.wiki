@@ -1,6 +1,9 @@
 # The Basics
 
-The best way to get into a piece of software is to just start using it. We first need to understand how Chrono computes its simulations.  Let's illustrate this with a minimal script that implements Chrono: 
+## The First Example
+The best way to get into a piece of software is to just start using it. We first need to understand how Chrono computes its simulations.  Let's illustrate this with a minimal script that implements Chrono.
+
+### The Code
 
 ```cpp
 #include "chrono/physics/ChSystemNSC.h"
@@ -32,7 +35,7 @@ int main()
     return 0;
 }
 ```
-
+### What it does 
 This script does all the basic things that demonstrate a physics simulation:
 
 - Set up a coordinate system at the origin $(0,0,0)$ with a rotation of $(1,0,0,0)$, that is, no rotation.
@@ -75,14 +78,7 @@ The `ChSystemNSC` object that we created is a `ChSystem` object which manages a 
 
 When the `DoStepDynamics` function is called, a series of events is put in motion to simulate the motion of the object.  Let's look at a single timestep iteration to see what happens: 
 
-```mermaid
-
-stateDiagram-v2
-
-initial : Initialize Visual system and Collision system if necessary
-setup : Set up mechanical objects in the assembly
-timestep : Perform a timestep and compute a new system state
-scatter : Compute the new positions of the mechanical objects in the assembly
+```mermaidThis would bea easy for us to simulatee mechanical objects in the assembly
 
 
 [*]  --> initial
@@ -93,3 +89,8 @@ scatter --> [*]
 
 ```
 When `DoStepDynamics` is called, it first runs an initialization function to check if there are any visuals or collisions to calculate.  Our exzample is minimal, so there aren't any to consider.  After that, a `Setup` function is called which sets up each of the bodies, linkages, and other physics objects.  After they are set up, a `TimeStepper::Advance` function is called which updates the state of the system.  There are several different algorithms for different ways to compute this, the default one being used is a `ChTimestepperEulerExplIIorder` algorithm. Once the system state is computed, a function called `StateScatter` computes the new positions of the mechanical objects in the simulation. 
+
+### Challenges
+Here are some things to try in order to test your understanding:
+- What would happen if we changed `frame_time_interval`?  Would this affect our simulation?
+- What would happen if we changed the mass of `the_body`?  Does this make sense with our understanding of Physics?
