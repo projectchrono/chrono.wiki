@@ -70,6 +70,8 @@ Let's break down exactly what the simulation does:
 
 The final output can be plotted as a function of time:
 
+![Rocket](https://github.com/user-attachments/assets/b20c0a26-136e-4acd-97df-f5524bfc1190)
+
 
 ### Challenges
 
